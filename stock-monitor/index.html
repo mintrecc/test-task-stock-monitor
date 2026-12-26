@@ -4,10 +4,102 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./styles.css">
-  <title>Title</title>
+  <title>Stock monitor</title>
 </head>
 <body>
-  <h1>Stock monitor</h1>
-  <section class="tollbar" aria-label="Search and filter categories"></section>
+
+<header class="app-header">
+  <div class="app-header__text">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Data table</p>
+  </div>
+
+  <button type="button" id="refresh-btn">Refresh</button>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Search, sort and filter products">
+    <div class="field">
+      <label for="product-search">Search by name</label>
+      <input
+          type="search"
+          id="product-search"
+          name="productName"
+          placeholder="Chai"
+          autocomplete="off"
+      >
+    </div>
+
+    <div class="field">
+      <label for="category-filter">Category</label>
+      <select id="category-filter" name="category">
+        <option value="all" selected>All categories</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="product-sort">Sort by</label>
+      <select id="product-sort" name="sort">
+        <option value="default" selected>Default order</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="stock-desc">Stock: high to low</option>
+        <option value="stock-asc">Stock: low to high</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="statistics" aria-label="Statistics">
+    <div class="kpi-card">
+      <p class="kpi-label">Products:</p>
+      <p class="kpi-value" id="products-count">-</p>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">To reorder:</p>
+      <p class="kpi-value" id="products-to-reorder">-</p>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Stock value:</p>
+      <p class="kpi-value" id="stock-value">-</p>
+    </div>
+  </section>
+
+  <section class="states" aria-label="loading, error and empty states">
+    <div class="state-box" id="products-loading" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Loading...</p>
+    </div>
+
+    <div class="state-box state-error" id="products-error" role="alert" hidden>
+      <p id="products-error-text">Failed to load.</p>
+      <button type="button" id="products-retry">Retry</button>
+    </div>
+
+    <div class="state-box" id="products-empty" role="status" hidden>
+      <p id="products-empty-text">No products.</p>
+      <button type="button" id="products-reset-filters" hidden>
+        Reset filters
+      </button>
+    </div>
+  </section>
+
+  <div class="table" id="products-table" hidden>
+    <table class="data-table">
+      <caption class="sr-only">List of products</caption>
+      <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Category</th>
+        <th scope="col">Supplier</th>
+        <th scope="col">Price</th>
+        <th scope="col">Stock</th>
+        <th scope="col">Status</th>
+      </tr>
+      </thead>
+      <tbody id="products-body"></tbody>
+    </table>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
