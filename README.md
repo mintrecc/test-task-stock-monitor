@@ -4,11 +4,11 @@
 
 ## Демо
 
-Застосунок на GitHub Pages: https://mintrecc.github.io/REPO/
+Застосунок на GitHub Pages: https://mintrecc.github.io/test-task-stock-monitor/
 
 ## Як запустити локально
 
-1. Склонуйте репозиторій: `git clone https://github.com/mintrecc/REPO.git`
+1. Склонуйте репозиторій: `git clone https://github.com/mintrecc/test-task-stock-monitor.git`
 2. У папці проєкту виконайте `python -m http.server 8000`.
 3. Відкрийте http://localhost:8000
 
