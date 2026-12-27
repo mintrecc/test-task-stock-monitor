@@ -4,7 +4,7 @@
 
 ## Демо
 
-Застосунок на GitHub Pages: https://mintrecc.github.io/test-task-stock-monitor/
+Застосунок на GitHub Pages: https://mintrecc.github.io/test-task-stock-monitor/stock-monitor
 
 ## Як запустити локально
 
